@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastrar Serviço</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cadastros.css') }}">
+</head>
+<body>
+
+<div class="container-cadastro">
+
+    <!-- ✅ TOPO PADRÃO -->
+    <div class="topo-cadastro">
+        <h1>Cadastrar Serviço</h1>
+        <a class="voltar" href="{{ url_for('admin.dashboard_admin') }}">
+            Voltar
+        </a>
+    </div>
+
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% if mensagens %}
+            {% for categoria, msg in mensagens %}
+                <div class="flash {{ categoria }}">
+                    {{ msg }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Nome do Serviço:</label>
+        <input type="text" name="nome" required>
+
+        <label>Preço:</label>
+        <input type="number" step="0.01" name="preco" required>
+
+        <button type="submit">Cadastrar</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

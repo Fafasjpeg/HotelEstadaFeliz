@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Recepção</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Painel da Recepção</h1>
+    <nav>
+        <a href="{{ url_for('recep.cadastro_reserva') }}">Nova Reserva</a>
+        <a href="{{ url_for('auth.logout') }}">Sair</a>
+    </nav>
+</header>
+
+<section class="container">
+
+    <h2>Status dos Quartos</h2>
+
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% if mensagens %}
+            {% for categoria, msg in mensagens %}
+                <div class="flash {{ categoria }}">
+                    {{ msg }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+    <table>
+        <tr>
+            <th>Quarto</th>
+            <th>Status Limpeza</th>
+            <th>Disponível Hoje</th>
+        </tr>
+
+        {% for quarto in quartos %}
+        <tr>
+            <td>{{ quarto.numero_quarto }}</td>
+            <td>{{ quarto.status_limpeza }}</td>
+            <td>
+                {% if quarto.disponivel %}
+                    ✅ Livre
+                {% else %}
+                    ❌ Ocupado
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Reservas</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Hóspede</th>
+            <th>Quarto</th>
+            <th>Check-in</th>
+            <th>Check-out</th>
+            <th>Status</th>
+            <th>Ações</th>
+        </tr>
+
+        {% for r in reservas %}
+        <tr>
+            <td>{{ r.id_reserva }}</td>
+            <td>{{ r.id_hospede }}</td>
+            <td>{{ r.numero_quarto }}</td>
+            <td>{{ r.data_checkin }}</td>
+            <td>{{ r.data_checkout }}</td>
+            <td>{{ r.status_reserva }}</td>
+            <td>
+                {% if r.status_reserva == "CONFIRMADA" %}
+                <a href="{{ url_for('recep.cancelar_reserva', id_reserva=r.id_reserva) }}">
+                    Cancelar
+                </a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Camareira</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Painel da Camareira</h1>
+    <nav>
+        <a href="{{ url_for('auth.logout') }}">Sair</a>
+    </nav>
+</header>
+
+<section class="container">
+
+    <h2>Status de Limpeza dos Quartos</h2>
+
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% if mensagens %}
+            {% for categoria, msg in mensagens %}
+                <div class="flash {{ categoria }}">
+                    {{ msg }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <table>
+        <tr>
+            <th>Quarto</th>
+            <th>Status</th>
+            <th>Ação</th>
+        </tr>
+
+        {% for quarto in quartos %}
+        <tr>
+            <td>{{ quarto.numero_quarto }}</td>
+            <td>{{ quarto.status_limpeza }}</td>
+            <td>
+                <a class="btn"
+                   href="{{ url_for('camareira.limpar_quarto', numero=quarto.numero_quarto) }}">
+                   
+                   {% if quarto.status_limpeza == "SUJO" %}
+                       Marcar como LIMPO
+                   {% else %}
+                       Marcar como SUJO
+                   {% endif %}
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</section>
+
+</body>
+</html>

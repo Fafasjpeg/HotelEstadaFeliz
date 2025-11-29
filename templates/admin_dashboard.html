@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Painel do Administrador</h1>
+    <nav>
+        <a href="{{ url_for('admin.cadastro_servico') }}">Cadastrar Serviço</a>
+        <a href="{{ url_for('admin.cadastro_quarto') }}">Cadastrar Quarto</a>
+        <a href="{{ url_for('auth.logout') }}">Sair</a>
+    </nav>
+</header>
+
+<section class="container">
+    <h2>Relatório Financeiro</h2>
+    <p class="valor">Total arrecadado: R$ {{ financeiro }}</p>
+
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% if mensagens %}
+            {% for categoria, msg in mensagens %}
+                <div class="flash {{ categoria }}">
+                    {{ msg }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <h2>Reservas</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Hóspede</th>
+            <th>Quarto</th>
+            <th>Status</th>
+            <th>Valor</th>
+        </tr>
+
+        {% for reserva in reservas %}
+        <tr>
+            <td>{{ reserva.id_reserva }}</td>
+            <td>{{ reserva.id_hospede }}</td>
+            <td>{{ reserva.numero_quarto }}</td>
+            <td>{{ reserva.status_reserva }}</td>
+            <td>R$ {{ reserva.valor_total }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</section>
+
+</body>
+</html>

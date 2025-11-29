@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Hotel Estada Feliz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+
+<div class="form-container">
+
+    <h2>Login - Hotel Estada Feliz</h2>
+
+    <!-- ✅ MENSAGENS FLASH -->
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% if mensagens %}
+            {% for categoria, msg in mensagens %}
+                <div class="flash {{ categoria }}">
+                    {{ msg }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- ✅ FORMULÁRIO -->
+    <form method="POST">
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <label>Senha:</label>
+        <input type="password" name="senha" required>
+
+        <button type="submit">Entrar</button>
+
+    </form>
+
+    <!-- ✅ LINK PARA CADASTRO -->
+    <p>
+        Ainda não tem conta?
+        <a href="{{ url_for('auth.cadastro_hospede') }}">
+            Criar conta de Hóspede
+        </a>
+    </p>
+
+</div>
+
+</body>
+</html>

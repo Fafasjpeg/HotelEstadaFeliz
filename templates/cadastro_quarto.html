@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastrar Quarto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cadastros.css') }}">
+</head>
+<body>
+
+<div class="container-cadastro">
+
+    <!-- ✅ TOPO PADRÃO -->
+    <div class="topo-cadastro">
+        <h1>Cadastrar Quarto</h1>
+        <a class="voltar" href="{{ url_for('admin.dashboard_admin') }}">
+             Voltar
+        </a>
+    </div>
+
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% if mensagens %}
+            {% for categoria, msg in mensagens %}
+                <div class="flash {{ categoria }}">
+                    {{ msg }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Número do Quarto:</label>
+        <input type="text" name="numero" required>
+
+        <label>Tipo:</label>
+        <select name="tipo">
+            {% for tipo in tipos %}
+            <option value="{{ tipo.id_tipo }}">
+                {{ tipo.nome_tipo }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Status Limpeza:</label>
+        <select name="status">
+            <option value="LIMPO">LIMPO</option>
+            <option value="SUJO">SUJO</option>
+        </select>
+
+        <label>Localização:</label>
+        <select name="localizacao">
+            <option value="ALA TERREO">ALA TERREO</option>
+            <option value="ALA LESTE">ALA LESTE</option>
+        </select>
+
+        <button type="submit">Cadastrar</button>
+    </form>
+
+</div>
+
+</body>
+</html>

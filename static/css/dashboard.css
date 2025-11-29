@@ -1,0 +1,195 @@
+/* ===== RESET BÁSICO ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== FUNDO GERAL ===== */
+body {
+    background: linear-gradient(135deg, #1f2933, #111827);
+    min-height: 100vh;
+    color: #fff;
+}
+
+/* ===== HEADER ===== */
+header {
+    background-color: #0f172a;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+}
+
+header h1 {
+    font-size: 24px;
+    color: #38bdf8;
+}
+
+nav a {
+    text-decoration: none;
+    color: #fff;
+    margin-left: 20px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background-color: #38bdf8;
+    color: #000;
+}
+
+/* ===== CONTAINER PRINCIPAL ===== */
+.container {
+    background-color: #020617;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+}
+
+/* ===== TÍTULOS ===== */
+.container h2 {
+    margin-bottom: 16px;
+    color: #38bdf8;
+    margin-top: 30px;
+}
+
+/* ===== TABELAS ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    margin-bottom: 30px;
+    background-color: #020617;
+}
+
+th {
+    background-color: #1e293b;
+    padding: 14px;
+    text-align: left;
+    color: #38bdf8;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #1e293b;
+    color: #e5e7eb;
+}
+
+tr:hover {
+    background-color: #020617;
+}
+
+/* ===== STATUS ===== */
+td:has(span.ok) {
+    color: #22c55e;
+    font-weight: bold;
+}
+
+td:has(span.warn) {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+/* ===== BOTÕES ===== */
+a,
+button {
+    background-color: #38bdf8;
+    color: #000;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+a:hover,
+button:hover {
+    background-color: #0ea5e9;
+    transform: scale(1.05);
+}
+
+/* ===== FORMULÁRIOS ===== */
+form {
+    margin-top: 20px;
+    background-color: #020617;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(56,189,248,0.2);
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    margin-top: 14px;
+    font-weight: bold;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    margin-top: 4px;
+}
+
+/* ===== ALERTAS ===== */
+.flash {
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.sucesso {
+    background-color: #22c55e;
+    color: #000;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.erro {
+    background-color: #ef4444;
+    color: #000;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 900px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .container {
+        margin: 20px;
+        padding: 20px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    nav a {
+        margin-left: 10px;
+    }
+}

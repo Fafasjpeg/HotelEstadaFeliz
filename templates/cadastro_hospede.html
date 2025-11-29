@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Hóspede</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cadastros.css') }}">
+</head>
+<body>
+
+<div class="container-cadastro">
+
+    <!-- ✅ TOPO PADRÃO -->
+    <div class="topo-cadastro">
+        <h1>Cadastro de Hóspede</h1>
+        <a class="voltar" href="{{ url_for('auth.login') }}">
+            Voltar
+        </a>
+    </div>
+
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% if mensagens %}
+            {% for categoria, msg in mensagens %}
+                <div class="flash {{ categoria }}">
+                    {{ msg }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Nome Completo:</label>
+        <input type="text" name="nome" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <label>Senha:</label>
+        <input type="password" name="senha" required>
+
+        <label>CPF:</label>
+        <input type="text" name="cpf" required>
+
+        <label>Telefone:</label>
+        <input type="text" name="telefone" required>
+
+        <button type="submit">Cadastrar</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

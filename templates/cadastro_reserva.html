@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Nova Reserva</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cadastros.css') }}">
+</head>
+<body>
+
+<div class="container-cadastro">
+
+    <!-- ✅ TOPO CORRETO -->
+    <div class="topo-cadastro">
+        <h1>Nova Reserva</h1>
+        <a class="voltar" href="{{ url_for('recep.recepcionista_dashboard') }}">
+            Voltar
+        </a>
+    </div>
+
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% if mensagens %}
+            {% for categoria, msg in mensagens %}
+                <div class="flash {{ categoria }}">
+                    {{ msg }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>CPF do Hóspede:</label>
+        <input type="text" name="cpf" required>
+
+        <label>Quarto:</label>
+        <select name="numero_quarto">
+            {% for quarto in quartos %}
+            <option value="{{ quarto.numero_quarto }}">
+                Quarto {{ quarto.numero_quarto }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Check-in:</label>
+        <input type="date" name="checkin" required>
+
+        <label>Check-out:</label>
+        <input type="date" name="checkout" required>
+
+        <label>Serviços:</label>
+        {% for servico in servicos %}
+            <div class="check-group">
+                <input type="checkbox" name="servicos" value="{{ servico.id_servico }}">
+                {{ servico.nome_servico }} - R$ {{ servico.preco }}
+            </div>
+        {% endfor %}
+
+        <button type="submit">Confirmar Reserva</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

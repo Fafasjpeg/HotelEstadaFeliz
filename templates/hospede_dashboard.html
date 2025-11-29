@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Área do Hóspede</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Bem-vindo à Estada Feliz</h1>
+    <nav>
+        <a href="{{ url_for('hospede.dashboard_hospede') }}">Inicio</a>
+        <a href="{{ url_for('auth.logout') }}">Sair</a>
+    </nav>
+</header>
+
+<section class="container">
+
+    <!-- ✅ QUARTOS DISPONÍVEIS -->
+    <h2>Quartos Disponíveis</h2>
+
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% if mensagens %}
+            {% for categoria, msg in mensagens %}
+                <div class="flash {{ categoria }}">
+                    {{ msg }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <table>
+        <tr>
+            <th>Quarto</th>
+            <th>Status Limpeza</th>
+            <th>Localização</th>
+        </tr>
+
+        {% for quarto in quartos %}
+        <tr>
+            <td>{{ quarto.numero_quarto }}</td>
+            <td>{{ quarto.status_limpeza }}</td>
+            <td>{{ quarto.localizacao }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- ✅ BOTÃO WHATSAPP -->
+    <div class="whatsapp">
+        <a target="_blank"
+           href="https://wa.me/5511972751430"
+           class="btn-whatsapp">
+           Falar com a Recepção no WhatsApp
+        </a>
+    </div>
+
+    <!-- ✅ RESERVAS ATIVAS -->
+    <h2>Minhas Reservas Ativas</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Quarto</th>
+            <th>Check-in</th>
+            <th>Check-out</th>
+            <th>Status</th>
+        </tr>
+
+        {% for r in reservas_ativas %}
+        <tr>
+            <td>{{ r.id_reserva }}</td>
+            <td>{{ r.numero_quarto }}</td>
+            <td>{{ r.data_checkin }}</td>
+            <td>{{ r.data_checkout }}</td>
+            <td>{{ r.status_reserva }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- ✅ HISTÓRICO -->
+    <h2>Histórico de Reservas</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Quarto</th>
+            <th>Status</th>
+        </tr>
+
+        {% for r in historico %}
+        <tr>
+            <td>{{ r.id_reserva }}</td>
+            <td>{{ r.numero_quarto }}</td>
+            <td>{{ r.status_reserva }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- ✅ FATURAS -->
+    <h2>Minhas Faturas</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Valor Diárias</th>
+            <th>Valor Serviços</th>
+            <th>Status</th>
+        </tr>
+
+        {% for f in faturas %}
+        <tr>
+            <td>{{ f.id_fatura }}</td>
+            <td>R$ {{ f.valor_diarias }}</td>
+            <td>R$ {{ f.valor_servicos }}</td>
+            <td>{{ f.status_pagamento }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</section>
+</body>
+</html>
